@@ -1,0 +1,8 @@
+.wrangler/
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+.dev.vars*
+
+.prowl/
+.prowl-setup.lock

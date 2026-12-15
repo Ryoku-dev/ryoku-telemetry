@@ -1,0 +1,18 @@
+{
+  "name": "ryostore-counts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-04-10",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "ryoku.dev/api/telemetry", "zone_name": "ryoku.dev" }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ryostore-counts", "database_id": "REPLACE_WITH_DEDICATED_D1_ID" }
+  ],
+  "ratelimits": [
+    { "name": "EDGE_LIMIT", "namespace_id": "48101", "simple": { "limit": 300, "period": 60 } },
+    { "name": "REPORT_LIMIT", "namespace_id": "48102", "simple": { "limit": 12, "period": 60 } },
+    { "name": "ITEM_LIMIT", "namespace_id": "48103", "simple": { "limit": 1, "period": 60 } }
+  ],
+  "triggers": { "crons": ["*/15 * * * *"] }
+}
